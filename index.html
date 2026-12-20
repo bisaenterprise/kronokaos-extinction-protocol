@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KronoKaos — Extinction Protocol · Descarregar</title>
+<meta name="description" content="Roguelike 3D em tempo real no Universo Bizarro. Versão de teste para Windows, a solo ou em co-op de 2 a 4 jogadores.">
+<meta property="og:title" content="KronoKaos — Extinction Protocol">
+<meta property="og:description" content="Versão de teste para amigos: roguelike 3D com co-op de 2 a 4 jogadores. Windows.">
+<meta property="og:image" content="img/horda.jpg">
+<style>
+:root{--ink:#0b0913;--panel:#151222;--line:#3a2f45;--gold:#ffb849;--ice:#68f4e3;--text:#fff3dc;--dim:#b8bfcd;--pink:#ff5266}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--ice)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,9,19,.25) 0%,rgba(11,9,19,.55) 55%,var(--ink) 100%),url(img/horda.jpg) center/cover}
+.hero .wrap{padding-bottom:56px;padding-top:120px}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:13px;text-transform:uppercase;font-weight:600}
+h1{font:400 clamp(38px,7vw,78px)/1.04 Georgia,"Times New Roman",serif;margin:.2em 0 .15em;text-shadow:0 3px 24px #000}
+h1 span{color:var(--gold)}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:680px;color:#f1e8d6;text-shadow:0 2px 14px #000;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;flex-direction:column;align-items:center;padding:15px 34px;background:linear-gradient(180deg,#ffc96b,#f09a2c);color:#1a1006;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.04em;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn small{font-weight:600;font-size:13px;letter-spacing:.02em;opacity:.8}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);clip-path:none;font-weight:600;font-size:16px;padding:13px 22px;flex-direction:row}
+.meta{margin-top:18px;color:var(--dim);font-size:14px}
+section{padding:64px 0 8px}
+h2{font:400 34px/1.15 Georgia,serif;margin:0 0 6px}
+h2::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:12px}
+p.sub{color:var(--dim);margin:14px 0 26px;max-width:720px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.card p{margin:0;color:var(--dim);font-size:15.5px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.shots figure{margin:0;background:var(--panel);border:1px solid var(--line)}
+.shots img{display:block;width:100%;height:auto;cursor:zoom-in}
+.shots figcaption{padding:9px 14px;color:var(--dim);font-size:14px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);padding:16px 20px 16px 70px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1a1006;font-weight:800;display:grid;place-items:center}
+.note{border:1px solid #5a3b2e;background:#21140f;padding:14px 18px;color:#ffd9b8;font-size:15.5px;margin-top:16px}
+.hash{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);padding:12px 16px;font-size:13.5px}
+.hash code{word-break:break-all;color:var(--ice);flex:1 1 360px}
+.hash button{background:none;border:1px solid var(--line);color:var(--text);padding:6px 14px;cursor:pointer;font:inherit}
+table{border-collapse:collapse;width:100%;max-width:560px}
+td{border-bottom:1px solid var(--line);padding:8px 10px}
+td:first-child{color:var(--gold);white-space:nowrap;font-weight:600}
+kbd{background:#241d33;border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:14px}
+code.k{background:#241d33;padding:2px 8px;border-radius:4px;color:var(--gold)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:14px}
+dialog{background:transparent;border:0;padding:0;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+dialog img{max-width:96vw;max-height:92vh;display:block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">Bisa Enterprise · Versão de teste para amigos</div>
+  <h1>KronoKaos<br><span>Extinction Protocol</span></h1>
+  <p class="lead">Roguelike 3D em tempo real no Universo Bizarro. Sobrevive às hordas, evolui o teu herói e derruba os chefes — sozinho ou com até três amigos.</p>
+  <div class="cta">
+   <a class="btn" id="dl" href="KronoKaos-0.1.0-alpha.4-amigos.zip" download>DESCARREGAR PARA WINDOWS<small>Alfa 0.1.0-alpha.4 · ZIP · ~106 MB</small></a>
+   <a class="btn ghost" href="#instalar">Como instalar</a>
+   <a class="btn ghost" href="#coop">Jogar em co-op</a>
+  </div>
+  <div class="meta">Windows 10/11 de 64 bits · Solo e co-op de 2 a 4 jogadores</div>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section>
+ <h2>O que podes jogar</h2>
+ <p class="sub">É uma versão de teste: o jogo está em desenvolvimento e o equilíbrio ainda vai mudar. O que estiver aqui funciona, mas não esperes um produto final.</p>
+ <div class="grid g3">
+  <div class="card"><h3>6 heróis</h3><p>Nora Bell, Íria Nove-Luas, Véspera, Seli-Va, Rook e Mirela Voss — cada um com arma, habilidade secundária e especial próprias.</p></div>
+  <div class="card"><h3>Evolução</h3><p>Escolhe o caminho cibernético, biológico, psíquico ou… mantém-te humano. Combinações híbridas mudam o corpo do herói.</p></div>
+  <div class="card"><h3>3 capítulos, 3 chefes</h3><p>Terras Devastadas, Mina-Laboratório 7 e a Nave Eclipse, com eventos no mapa: resgates, anomalias e invasões.</p></div>
+  <div class="card"><h3>3 dificuldades</h3><p>Normal, Sobrecarga e Extinção. Vence uma para desbloquear a seguinte.</p></div>
+  <div class="card"><h3>Co-op 2–4</h3><p>Sala com código de convite, «pronto», reanimação entre jogadores e regresso se alguém cair da ligação.</p></div>
+  <div class="card"><h3>Hordas a sério</h3><p>Mais de 200 inimigos em simultâneo, com efeitos de combate e modo gráfico Leve para PCs mais fracos.</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>Imagens</h2>
+ <p class="sub">Capturas do próprio jogo (clica para ampliar).</p>
+ <div class="shots">
+  <figure><img src="img/horda.jpg" alt="Herói cercado por uma horda de Greys, com um chefe assinalado" loading="lazy"><figcaption>Horda e chefe assinalado</figcaption></figure>
+  <figure><img src="img/equipa.jpg" alt="HUD com a vida de quatro jogadores" loading="lazy"><figcaption>Equipa de 4 jogadores</figcaption></figure>
+  <figure><img src="img/anomalia.jpg" alt="Anomalia de plasma no mapa" loading="lazy"><figcaption>Evento: anomalia de plasma</figcaption></figure>
+  <figure><img src="img/resgate.jpg" alt="Jaula com prisioneiro a resgatar" loading="lazy"><figcaption>Evento: resgate</figcaption></figure>
+ </div>
+</section>
+
+<section id="instalar">
+ <h2>Como instalar</h2>
+ <p class="sub">Não há instalador: é só extrair e jogar.</p>
+ <ol class="steps">
+  <li><strong>Descarrega o ZIP</strong> com o botão acima.</li>
+  <li><strong>Extrai tudo para uma pasta</strong> (botão direito → Extrair tudo). Não abras o jogo de dentro do ZIP.</li>
+  <li><strong>Abre <code class="k">KronoKaos.exe</code>.</strong> Escolhe «Iniciar expedição», a tua personagem e avança.</li>
+ </ol>
+ <div class="note"><strong>O Windows pode avisar «O Windows protegeu o seu PC».</strong> O jogo ainda não tem assinatura digital (é paga). Carrega em <em>Mais informações → Executar mesmo assim</em>. Se quiseres ter a certeza de que o ficheiro é o original, compara o SHA-256:</div>
+ <div class="hash" style="margin-top:12px"><span>SHA-256</span><code id="sha">fb294d82a6eb9085275d7bfe398396e5c2f9c78aae8dfd2d72f560c71aa4f412</code><button type="button" id="copy">Copiar</button></div>
+ <p class="meta">No PowerShell: <code class="k">Get-FileHash .\KronoKaos-0.1.0-alpha.4-amigos.zip</code></p>
+</section>
+
+<section id="coop">
+ <h2>Jogar em co-op</h2>
+ <p class="sub">Todos têm de ter <strong>exatamente esta versão</strong> (alpha.4). O jogo liga diretamente ao PC do anfitrião; não há servidor central, salas públicas nem ranking online (ainda).</p>
+ <div class="shots" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+  <div>
+   <ol class="steps">
+    <li><strong>Anfitrião:</strong> Menu → CO-OP ONLINE → CRIAR SALA. Aparece um código <code class="k">KK-XXXXX-XXXXX</code>; envia-o aos amigos.</li>
+    <li><strong>Convidados:</strong> CO-OP ONLINE → colam o código (<kbd>Ctrl</kbd>+<kbd>V</kbd>) → ENTRAR → ESTOU PRONTO.</li>
+    <li><strong>Anfitrião:</strong> quando todos estão prontos, INICIAR EXPEDIÇÃO.</li>
+   </ol>
+  </div>
+  <figure><img src="img/sala.jpg" alt="Ecrã da sala de co-op com quatro jogadores" loading="lazy"><figcaption>A sala: código de convite e estado de cada jogador</figcaption></figure>
+ </div>
+ <div class="note"><strong>Se estão em casas diferentes</strong>, a forma mais simples é o <a href="https://tailscale.com/download" rel="noopener">Tailscale</a> (gratuito): todos instalam e entram na mesma rede privada, e o anfitrião diz o IP Tailscale dele (começa por <code class="k">100.</code>) para escreverem no campo em vez do código. A alternativa é o anfitrião abrir a porta <strong>UDP 24680</strong> no router (o jogo tenta fazê-lo sozinho por UPnP). Na primeira vez, permite o jogo na Firewall do Windows.<br><br>O código contém o IP do anfitrião: partilha-o só com quem confias. Quem sair a meio pode voltar durante 90 segundos com o mesmo código.</div>
+</section>
+
+<section>
+ <h2>Controlos</h2>
+ <table>
+  <tr><td>WASD / setas</td><td>Mover</td></tr>
+  <tr><td>Rato / J</td><td>Mirar e atacar</td></tr>
+  <tr><td>Espaço / botão direito</td><td>Esquivar</td></tr>
+  <tr><td>E</td><td>Habilidade secundária</td></tr>
+  <tr><td>Q</td><td>Habilidade especial</td></tr>
+  <tr><td>Esc</td><td>Pausa e opções</td></tr>
+  <tr><td>F11</td><td>Ecrã inteiro</td></tr>
+ </table>
+ <p class="meta">Se o jogo estiver pesado, na pausa liga o modo gráfico <strong>Leve</strong> e baixa os efeitos. Requisitos mínimos ainda por aferir: foi testado em Windows 11 com placa gráfica dedicada.</p>
+</section>
+
+<section>
+ <h2>Encontraste um erro?</h2>
+ <p class="sub">Diz-me o que estavas a fazer, o herói, o capítulo e, em co-op, se eras anfitrião ou convidado.</p>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  KronoKaos — Extinction Protocol · Bisa Enterprise · Versão de teste 0.1.0-alpha.4. Feito com <a href="https://godotengine.org" rel="noopener">Godot 4.4.1</a> (licença MIT incluída no jogo). Vegetação: <em>Stylized Nature MegaKit</em> de Quaternius (CC0).
+ </div>
+</footer>
+
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+// Para alojar o ZIP noutro sítio (GitHub Releases, Drive, itch.io…), troca só este endereço:
+const DOWNLOAD_URL = "KronoKaos-0.1.0-alpha.4-amigos.zip";
+document.getElementById("dl").href = DOWNLOAD_URL;
+document.getElementById("copy").onclick = async e => {
+  try { await navigator.clipboard.writeText(document.getElementById("sha").textContent); e.target.textContent = "Copiado ✓"; }
+  catch { e.target.textContent = "Seleciona e copia"; }
+};
+const dlg = document.getElementById("zoom");
+document.querySelectorAll(".shots img").forEach(i => i.onclick = () => { dlg.querySelector("img").src = i.src; dlg.showModal(); });
+dlg.onclick = () => dlg.close();
+</script>
+</body>
+</html>
