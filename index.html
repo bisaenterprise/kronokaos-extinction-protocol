@@ -7,7 +7,10 @@
 <meta name="description" content="Roguelike 3D em tempo real no Universo Bizarro. Versão de teste para Windows, a solo ou em co-op de 2 a 4 jogadores.">
 <meta property="og:title" content="KronoKaos — Extinction Protocol">
 <meta property="og:description" content="Versão de teste para amigos: roguelike 3D com co-op de 2 a 4 jogadores. Windows.">
-<meta property="og:image" content="img/horda.jpg">
+<meta property="og:image" content="https://bisaenterprise.github.io/kronokaos-extinction-protocol/img/horda.jpg">
+<meta property="og:url" content="https://bisaenterprise.github.io/kronokaos-extinction-protocol/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#0b0913;--panel:#151222;--line:#3a2f45;--gold:#ffb849;--ice:#68f4e3;--text:#fff3dc;--dim:#b8bfcd;--pink:#ff5266}
 *{box-sizing:border-box}
@@ -66,7 +69,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h1>KronoKaos<br><span>Extinction Protocol</span></h1>
   <p class="lead">Roguelike 3D em tempo real no Universo Bizarro. Sobrevive às hordas, evolui o teu herói e derruba os chefes — sozinho ou com até três amigos.</p>
   <div class="cta">
-   <a class="btn" id="dl" href="KronoKaos-0.1.0-alpha.4-amigos.zip" download>DESCARREGAR PARA WINDOWS<small>Alfa 0.1.0-alpha.4 · ZIP · ~106 MB</small></a>
+   <a class="btn" id="dl" href="https://github.com/bisaenterprise/kronokaos-extinction-protocol/releases/download/v0.1.0-alpha.4/KronoKaos-0.1.0-alpha.4-amigos.zip">DESCARREGAR PARA WINDOWS<small>Alfa 0.1.0-alpha.4 · ZIP · ~106 MB</small></a>
    <a class="btn ghost" href="#instalar">Como instalar</a>
    <a class="btn ghost" href="#coop">Jogar em co-op</a>
   </div>
@@ -159,7 +162,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <dialog id="zoom"><img alt=""></dialog>
 <script>
 // Para alojar o ZIP noutro sítio (GitHub Releases, Drive, itch.io…), troca só este endereço:
-const DOWNLOAD_URL = "KronoKaos-0.1.0-alpha.4-amigos.zip";
+const DOWNLOAD_URL = "https://github.com/bisaenterprise/kronokaos-extinction-protocol/releases/download/v0.1.0-alpha.4/KronoKaos-0.1.0-alpha.4-amigos.zip";
 document.getElementById("dl").href = DOWNLOAD_URL;
 document.getElementById("copy").onclick = async e => {
   try { await navigator.clipboard.writeText(document.getElementById("sha").textContent); e.target.textContent = "Copiado ✓"; }
