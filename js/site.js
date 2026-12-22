@@ -18,7 +18,7 @@ $$(".captura button").forEach(b => b.onclick = () => { const i = $("img", b), z 
 zoom.onclick = () => zoom.close();
 $$(".heroi").forEach(h => h.style.setProperty("--cor", h.dataset.cor));
 
-if (!window.gsap || !window.ScrollTrigger) { raiz.classList.remove("cine"); return; }
+if (!window.gsap || !window.ScrollTrigger || !window.CENAS) { raiz.classList.remove("cine"); return; }
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -30,7 +30,7 @@ mm.add({
   const { cine, alto } = ctx.conditions;
   raiz.classList.toggle("cine", !!cine);
   if (!cine) return;
-  const fim = [relogio(), eclipse(alto), herois(alto)];
+  const fim = [relogio(), eclipse(alto), CENAS.medida(alto), CENAS.capitulos(alto), herois(alto), CENAS.caminhos(alto), CENAS.horda(alto), CENAS.equipa(alto), CENAS.chegada(alto)];
   return () => { fim.forEach(f => f && f()); };
 });
 
@@ -45,7 +45,7 @@ function relogio() {
     const i = Math.round(m), s = `${String(Math.floor(i / 60) % 24).padStart(2, "0")}h${String(i % 60).padStart(2, "0")}`;
     if (s !== antes) hora.textContent = antes = s;
   };
-  const andar = gsap.to(t, { m: 1440, ease: "none", onUpdate: pinta, scrollTrigger: { start: 0, end: "max", scrub: .6 } });
+  const andar = gsap.to(t, { m: 1440, ease: "none", onUpdate: pinta, scrollTrigger: { start: 0, endTrigger: ".chegada", end: "center 79%", scrub: .6 } });
   // À chegada, os ponteiros correm até à hora das sirenes.
   if (scrollY < 40) gsap.from([ph, pm], { attr: { transform: "rotate(0)" }, duration: 1.5, ease: "power3.out", onComplete: pinta });
   return () => { andar.scrollTrigger && andar.scrollTrigger.kill(); hora.textContent = "03h17"; };
@@ -359,7 +359,9 @@ function herois(alto) {
     }
     if (mapas.get(0) === falso) mapas.delete(0); if (mapas.get(1) === falso) mapas.delete(1); if (aros[0] === im) aros[0] = null;
     cena.classList.remove("aquece");
-    if (scrollY < 5) { st.t = 0; desenha(); cena.classList.remove("viva"); }
+    // quem começou a descer a meio não pode ficar com este palco à vista antes do tempo
+    st.t = anda.progress() * TOTAL; desenha(); if (anda.scrollTrigger.progress === 0) cena.classList.remove("viva");
+    for (const f of [...CENAS.quentes]) { if (!parado()) return; await quadroSeguinte(); await f(im); }
   }
   const quente = setTimeout(aquece, 1700);
 
