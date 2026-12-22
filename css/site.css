@@ -279,6 +279,9 @@ code,kbd{font:700 .95em "Barlow Condensed",sans-serif;color:var(--ouro);letter-s
 .factos{display:grid;grid-template-columns:minmax(150px,13em) 1fr;margin:28px 0 0}
 .factos dt,.factos dd{margin:0;padding:12px 0;border-bottom:1px solid #2c2433}
 .factos dt{color:var(--ouro);font-weight:700;padding-right:24px}
+.filme{margin:28px 0 36px}
+.filme video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.filme figcaption{color:var(--fraco);margin-top:8px}
 .capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
 .capturas .captura{max-width:none;margin:0}
 .capturas .captura:first-child{grid-column:1/-1}
